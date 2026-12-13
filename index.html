@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Library — Visual Library Management System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/library-polish.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='6' width='9' height='28' rx='2' fill='%23B9956B'/%3E%3Crect x='15' y='4' width='10' height='30' rx='2' fill='%2340523A'/%3E%3Crect x='28' y='8' width='9' height='26' rx='2' fill='%237A2E35'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="login-page" id="loginPage">
+    <div class="login-card">
+      <div class="login-brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><rect x="3" y="6" width="9" height="28" rx="2" fill="#F4D35E"/><rect x="15" y="4" width="10" height="30" rx="2" fill="#FFFFFF"/><rect x="28" y="8" width="9" height="26" rx="2" fill="#7FB08B"/><rect x="2" y="34" width="36" height="3" rx="1.5" fill="#D8BC98"/></svg>
+      </div>
+      <h1 class="login-title">Smart Library</h1>
+      <p class="login-subtitle">Visual Library Management System</p>
+      <div class="login-tabs" role="tablist">
+        <button class="login-tab active" type="button" role="tab" data-login-role="student">Student</button>
+        <button class="login-tab" type="button" role="tab" data-login-role="admin">Admin</button>
+      </div>
+      <form id="loginForm" class="styled-form" autocomplete="off">
+        <div id="studentLoginFields">
+          <div class="form-field"><label for="loginStudentId">Student ID</label><input id="loginStudentId" required placeholder="e.g. 2401001" autocomplete="username" /></div>
+          <div class="form-field"><label for="loginStudentName">Full Name</label><input id="loginStudentName" required placeholder="Your full name" autocomplete="name" /></div>
+        </div>
+        <div id="adminLoginFields" class="hidden"><div class="form-field"><label for="loginAdminPassword">Password</label><input id="loginAdminPassword" type="password" placeholder="Enter admin password" autocomplete="current-password" /></div></div>
+        <button class="btn btn-primary" id="loginSubmitBtn" type="submit">Sign in as Student</button>
+      </form>
+    </div>
+  </div>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="3" y="6" width="9" height="28" rx="2" fill="#F4D35E" />
+            <rect x="15" y="4" width="10" height="30" rx="2" fill="#FFFFFF" />
+            <rect x="28" y="8" width="9" height="26" rx="2" fill="#7FB08B" />
+            <rect x="2" y="34" width="36" height="3" rx="1.5" fill="#D8BC98" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Smart Library</span>
+          <span class="brand-sub">Visual Library</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Main Library Navigation">
+        <div class="nav-group-label admin-nav-group">Overview &amp; Physical Hall</div>
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">🏛️</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="visual-library">
+          <span class="nav-icon">📚</span><span>Visual Library</span>
+        </button>
+        <button class="nav-item" data-page="subject-racks">
+          <span class="nav-icon">🗄️</span><span>Subject-wise Racks</span>
+        </button>
+        <button class="nav-item" data-page="rack-details">
+          <span class="nav-icon">🔍</span><span>Rack Details</span>
+        </button>
+
+        <div class="nav-group-label admin-nav-group">Catalog &amp; Circulation</div>
+        <button class="nav-item" data-page="book-management">
+          <span class="nav-icon">✏️</span><span>Book Management</span>
+        </button>
+        <button class="nav-item" data-page="search-books" data-student-label="Finding Book">
+          <span class="nav-icon">🧭</span><span class="nav-label">Search Books</span>
+        </button>
+        <button class="nav-item" data-page="issue-return">
+          <span class="nav-icon">🔄</span><span>Issue &amp; Return</span>
+        </button>
+
+        <div class="nav-group-label admin-nav-group">Reports</div>
+        <button class="nav-item" data-page="statistics">
+          <span class="nav-icon">📊</span><span>Library Statistics</span>
+        </button>
+        
+        <div class="nav-group-label portal-nav-label">Portal</div>
+        <button class="nav-item" data-page="requests"><span class="nav-icon">📨</span><span>Book Requests</span></button>
+        <button class="nav-item" data-page="students"><span class="nav-icon">🎓</span><span>Students</span></button>
+        <button class="nav-item" data-page="my-books"><span class="nav-icon">📖</span><span>My Books</span></button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">👤</span><span>My Profile</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="legend-mini">
+          <span class="legend-chip"><i class="dot-green"></i> Available</span>
+          <span class="legend-chip"><i class="dot-red"></i> Issued</span>
+          <span class="legend-chip"><i class="dot-yellow"></i> Empty space</span>
+        </div>
+        <div class="sidebar-account"><button class="topbar-user sidebar-user" id="profileBtn" type="button" title="Open my profile" aria-label="Open my profile"><span class="topbar-avatar" id="topbarAvatar">U</span><span class="topbar-user-copy"><strong id="topbarUserName">Profile</strong><small id="topbarUserRole">Account</small></span></button>
+          <button class="btn btn-outline btn-sm sidebar-signout" id="logoutBtn" type="button">Sign out</button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+          <div class="topbar-titles">
+            <h1 id="pageTitle">Library Dashboard</h1>
+            <p id="pageSubtitle">Real-time overview of the library collection, shelves and circulation</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div class="quick-search-wrap">
+            <input type="text" id="quickSearchInput" placeholder="Quick search title, author, or ID..." aria-label="Quick search" />
+            <button class="btn btn-secondary btn-sm" id="quickSearchBtn" type="button">Search</button>
+          </div>
+          <button class="btn btn-primary btn-sm" id="openAddBookModalBtn" type="button"><span class="btn-icon" aria-hidden="true">+</span><span>Add Book</span></button>
+        </div>
+      </header>
+
+      <main class="content-viewport" id="contentViewport">
+        <!-- 1. DASHBOARD -->
+        <section class="page-view active" id="page-dashboard">
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <div class="card capacity-hero-card" id="dashboardCapacityHero"></div>
+
+          <div class="dashboard-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Subject Racks Occupancy</h2>
+                  <p class="muted">Occupancy of every subject rack</p>
+                </div>
+                <button class="btn btn-outline btn-sm" data-goto="visual-library">Open Visual Hall →</button>
+              </div>
+              <div id="dashboardRackBars" class="rack-mini-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Recent Library Activities</h2>
+                  <p class="muted">Latest actions appear first</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="dashUndoBtn">↩ Undo</button>
+              </div>
+              <div id="dashboardActivityList" class="activity-feed"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. VISUAL LIBRARY -->
+        <section class="page-view" id="page-visual-library">
+          <div class="toolbar-card card">
+            <div class="toolbar-row">
+              <div class="toolbar-group">
+                <label for="visualRackFilter">Subject Rack:</label>
+                <select id="visualRackFilter"></select>
+              </div>
+              <div class="toolbar-group">
+                <label>Book Display:</label>
+                <div class="segmented" id="bookDisplayToggle">
+                  <button class="seg-btn active" data-mode="spine">Vertical Spines</button>
+                  <button class="seg-btn" data-mode="cover">Front Covers</button>
+                </div>
+              </div>
+              <form class="toolbar-group" id="visualLocateForm" autocomplete="off">
+                <label for="visualHighlightInput">Locate Book:</label>
+                <input type="text" id="visualHighlightInput" placeholder="Title or ID (e.g. Calculus or 101)" />
+                <button class="btn btn-primary btn-sm" id="visualHighlightBtn" type="submit">Locate</button>
+                <button class="btn btn-outline btn-sm" id="visualClearHighlightBtn" type="button">Clear</button>
+              </form>
+            </div>
+            </div>
+
+          <div id="visualLocateBanner" class="locate-banner hidden" role="status" aria-live="polite"></div>
+          <div id="visualRacksContainer" class="visual-racks-hall"></div>
+        </section>
+
+        <!-- 3. SUBJECT-WISE RACKS -->
+        <section class="page-view" id="page-subject-racks">
+          <div class="section-intro card">
+            <h2>Independent Subject Racks</h2>
+            <p class="muted">Every university department has its own physical rack. Open one to see its shelves and books.</p>
+          </div>
+          <div id="subjectRacksGrid" class="racks-overview-grid"></div>
+        </section>
+
+        <!-- 4. RACK DETAILS -->
+        <section class="page-view" id="page-rack-details">
+          <div class="toolbar-card card">
+            <div class="toolbar-row">
+              <div class="toolbar-group">
+                <label for="rackDetailSelect">Inspect Rack:</label>
+                <select id="rackDetailSelect"></select>
+              </div>
+              <div class="toolbar-group">
+                <label for="rackDetailSortBy">Sort Table:</label>
+                <select id="rackDetailSortBy">
+                  <option value="shelf">Insertion / Shelf Order</option>
+                  <option value="title">Title (Alphabetical)</option>
+                  <option value="id">Book ID (Numeric)</option>
+                </select>
+              </div>
+              <div class="toolbar-group">
+                <button class="btn btn-primary btn-sm" id="rackDetailAddBookBtn">+ Add Book to This Rack</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="rackDetailStatsCard" class="card"></div>
+          <div id="rackDetailVisualContainer" class="visual-racks-hall"></div>
+
+           <div class="card">
+            <div class="card-header">
+              <h2>Books in Rack</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Book ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Shelf</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="rackDetailTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. BOOK MANAGEMENT -->
+        <section class="page-view" id="page-book-management">
+          <div class="management-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 id="bookFormHeading">Add New Book</h2>
+              </div>
+              <form id="bookManageForm" class="styled-form">
+                <input type="hidden" id="bmMode" value="add" />
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="bmBookID">Book ID *</label>
+                    <input type="number" id="bmBookID" min="1" required placeholder="e.g., 514" />
+                  </div>
+                  <div class="form-field">
+                    <label for="bmSubject">Subject / Rack *</label>
+                    <select id="bmSubject" required></select>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="bmTitle">Book Title *</label>
+                  <input type="text" id="bmTitle" required placeholder="e.g., Design Patterns" />
+                </div>
+                <div class="form-field">
+                  <label for="bmAuthor">Author *</label>
+                  <input type="text" id="bmAuthor" required placeholder="e.g., Erich Gamma" />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="bmShelf">Shelf Number *</label>
+                    <select id="bmShelf" required></select>
+                  </div>
+                  <div class="form-field">
+                    <label for="bmColor">Book Spine Color</label>
+                    <input type="color" id="bmColor" value="#1E3A5F" />
+                  </div>
+                </div>
+                <div id="bmCapacityHint" class="capacity-hint"></div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="bmSubmitBtn">Add Book</button>
+                  <button type="button" class="btn btn-outline" id="bmResetBtn">Reset Form</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Complete Catalog</h2>
+                  <p class="muted">Filter by subject and sort the catalogue</p>
+                </div>
+                <div class="inline-controls">
+                  <select id="bmFilterSubject"></select>
+                  <select id="bmSortBy">
+                    <option value="id">Sort: Book ID</option>
+                    <option value="title">Sort: Title (A–Z)</option>
+                  </select>
+                  <select id="bmSortOrder">
+                    <option value="asc">Asc</option>
+                    <option value="desc">Desc</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Title</th>
+                      <th>Author</th>
+                      <th>Rack / Shelf</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bmTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. SEARCH BOOKS -->
+        <section class="page-view" id="page-search-books">
+          <div class="card search-hero-card">
+            <h2>Search &amp; Visual Book Locator</h2>
+            <p class="muted">Search by Book Title, Book ID or Author, then jump directly to its highlighted physical shelf slot.</p>
+            <form id="searchBooksForm" class="search-bar-complex">
+              <input type="text" id="searchQueryInput" placeholder="Search by title, author or book ID" />
+              <select id="searchSubjectSelect"></select>
+              <button type="submit" class="btn btn-primary">Search Library</button>
+            </form>
+                      </div>
+
+          <div id="searchResultsGrid" class="search-results-grid"></div>
+        </section>
+
+        <!-- 7. ISSUE AND RETURN -->
+        <section class="page-view" id="page-issue-return">
+          <div class="circulation-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2>Direct Book Issue</h2>
+              </div>
+              <form id="issueBookForm" class="styled-form">
+                <div class="form-field">
+                  <label for="issueBookSelect">Select Available Book (or enter ID)</label>
+                  <select id="issueBookSelect"></select>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="issueBookIdInput">Book ID *</label>
+                    <input type="number" id="issueBookIdInput" required placeholder="e.g., 501" />
+                  </div>
+                  <div class="form-field">
+                    <label for="issueBorrowerInput">Student / Borrower Name &amp; ID *</label>
+                    <input type="text" id="issueBorrowerInput" required placeholder="e.g., Ali Hassan (CS-301)" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Issue Book</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Return Book</h2>
+              </div>
+              <form id="returnBookForm" class="styled-form">
+                <div class="form-field">
+                  <label for="returnBookSelect">Select Currently Issued Book</label>
+                  <select id="returnBookSelect"></select>
+                </div>
+                <div class="form-field">
+                  <label for="returnBookIdInput">Book ID *</label>
+                  <input type="number" id="returnBookIdInput" required placeholder="e.g., 103" />
+                </div>
+                <button type="submit" class="btn btn-sage">Return to Shelf</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="circulation-grid single-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Currently Issued Books</h2>
+                  <p class="muted">Issued books stay physically cataloged on their shelf with an ISSUED tag</p>
+                </div>
+              </div>
+              <div class="table-wrap table-scroll-sm">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Title</th>
+                      <th>Rack / Shelf</th>
+                      <th>Issued To</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="issuedBooksTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. LIBRARY STATISTICS -->
+        <section class="page-view" id="page-statistics">
+          <div class="kpi-grid" id="statsKpiGrid"></div>
+          <div class="stats-charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2>Rack Occupancy Breakdown (Green vs. Yellow Space)</h2>
+              </div>
+              <div id="statsBarChart" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2>Availability &amp; Storage Distribution</h2>
+              </div>
+              <div id="statsDonutChart" class="chart-box"></div>
+            </div>
+          </div>
+          </section>
+
+        <section class="page-view" id="page-requests">
+          <div class="card">
+            <div class="card-header"><div><h2 id="requestPageHeading">Book Requests</h2><p class="muted" id="requestPageDescription">Review request status and keep circulation synchronized.</p></div></div>
+            <form id="studentRequestForm" class="request-search hidden" role="search" autocomplete="off">
+              <input type="search" id="studentRequestQuery" placeholder="Search by title, author or book ID" aria-label="Search the catalogue to request a book" />
+              <button class="btn btn-primary btn-sm" type="submit">Search</button>
+            </form>
+            <div id="studentRequestResults" class="request-results hidden" aria-live="polite"></div>
+            <div class="request-summary" id="requestSummary" role="group" aria-label="Filter requests by status"></div>
+            <div class="table-wrap"><table class="data-table stack-mobile"><thead id="requestsTableHead"></thead><tbody id="requestsTableBody"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-students">
+          <div class="card">
+            <div class="card-header"><div><h2>Registered Students</h2><p class="muted">Every student who can sign in, with the same loans and requests they see in their own portal.</p></div></div>
+            <div class="students-toolbar">
+              <input type="search" id="studentSearchInput" placeholder="Filter by name or student ID..." aria-label="Filter students" />
+              <div class="students-summary" id="studentsSummary"></div>
+            </div>
+            <div class="table-wrap"><table class="data-table stack-mobile"><thead><tr><th>Student</th><th>Books issued</th><th>Pending</th><th>Accepted</th><th>Rejected</th><th>History</th><th>Last sign-in</th></tr></thead><tbody id="studentsTableBody"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-my-books">
+          <div class="card"><div class="card-header"><div><h2>My Books</h2><p class="muted">Books accepted and issued to your student account.</p></div></div><div class="table-wrap"><table class="data-table stack-mobile"><thead><tr><th>ID</th><th>Book</th><th>Subject</th><th>Rack / Shelf</th><th>Issued</th><th>Due</th><th>Status</th><th>Action</th></tr></thead><tbody id="myBooksTableBody"></tbody></table></div></div>
+          <section class="card recommendations-card" id="myBooksRecommendations" aria-labelledby="myBooksRecHeading">
+            <div class="card-header">
+              <div>
+                <h2 id="myBooksRecHeading">Book Recommendations</h2>
+                <p class="muted">Choose a category to see available books you may like. Select one to find it on its shelf.</p>
+              </div>
+              <div class="inline-controls">
+                <label for="recCategorySelect" class="rec-category-label">Category</label>
+                <select id="recCategorySelect"><option value="">Select a category…</option></select>
+              </div>
+            </div>
+            <div id="myBooksRecommendationsGrid" class="book-recommendations"></div>
+          </section>
+        </section>
+
+        <section class="page-view" id="page-profile">
+          <div class="card profile-card"><div class="card-header"><div><h2>Profile</h2><p class="muted">Your library account at a glance.</p></div></div><div id="profileContent"></div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Book Detail / Quick Action Modal -->
+  <div class="modal-backdrop hidden" id="bookDetailModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalBookTitle">Book Details</h3>
+        <button class="modal-close" id="closeBookDetailModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBookBody" class="modal-body"></div>
+      <div id="modalBookActions" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Quick Add Book Modal -->
+  <div class="modal-backdrop hidden" id="addBookModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add Book to Shelf</h3>
+        <button class="modal-close" id="closeAddBookModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="modalAddBookForm" class="styled-form modal-body">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="mAddBookID">Book ID *</label>
+            <input type="number" id="mAddBookID" min="1" required placeholder="e.g., 515" />
+          </div>
+          <div class="form-field">
+            <label for="mAddSubject">Subject / Rack *</label>
+            <select id="mAddSubject" required></select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="mAddTitle">Book Title *</label>
+          <input type="text" id="mAddTitle" required placeholder="e.g., Clean Code" />
+        </div>
+        <div class="form-field">
+          <label for="mAddAuthor">Author *</label>
+          <input type="text" id="mAddAuthor" required placeholder="e.g., Robert C. Martin" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="mAddShelf">Shelf Number *</label>
+            <select id="mAddShelf" required></select>
+          </div>
+          <div class="form-field">
+            <label for="mAddColor">Spine Color</label>
+            <input type="color" id="mAddColor" value="#1E3A5F" />
+          </div>
+        </div>
+        <div id="mAddCapacityHint" class="capacity-hint"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelAddBookModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/visualShelf.js"></script>
+  
+  <script src="/js/charts.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

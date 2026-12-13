@@ -1,0 +1,9 @@
+services:
+  library-server:
+    build: .
+    container_name: aurelia-visual-library-cpp
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

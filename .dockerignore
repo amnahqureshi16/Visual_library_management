@@ -1,0 +1,17 @@
+.git
+.vercel
+.vscode
+.idea
+library_server
+library_server.exe
+*.obj
+*.o
+*.exe
+*.log
+.env
+.env.*
+data/library_books.db
+data/loan_history.db
+data/issue_requests.db
+data/demo_data_seeded.flag
+data/custom_racks.db
