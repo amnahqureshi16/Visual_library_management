@@ -277,6 +277,34 @@ bool LibraryManager::loginStudent(const std::string& studentID,
     return true;
 }
 
+bool LibraryManager::registerStudent(const std::string& studentID,
+                                     const std::string& name,
+                                     std::string& error) {
+    if (studentID.empty() || name.empty()) {
+        error = "Student ID and full name are required";
+        return false;
+    }
+    if (studentID.find('|') != std::string::npos || name.find('|') != std::string::npos ||
+        studentID.find('\n') != std::string::npos || name.find('\n') != std::string::npos) {
+        error = "Student ID and name contain invalid characters";
+        return false;
+    }
+    std::string idLower = toLower(studentID);
+    for (const StudentRecord& s : students) {
+        if (toLower(s.studentID) == idLower) {
+            error = "This student ID is already registered. Please sign in.";
+            return false;
+        }
+    }
+    students.push_back({studentID, name, ""});
+    if (!saveStudents()) {
+        students.pop_back();
+        error = "Could not save the new student";
+        return false;
+    }
+    return true;
+}
+
 bool LibraryManager::addLoanRecord(int bookID,
                                    const std::string& studentID,
                                    const std::string& studentName) {
