@@ -1066,13 +1066,28 @@
       document.getElementById("loginStudentId").required = state.loginRole === "student";
       document.getElementById("loginStudentName").required = state.loginRole === "student";
       document.getElementById("loginAdminPassword").required = state.loginRole === "admin";
-      document.getElementById("loginSubmitBtn").textContent = state.loginRole === "admin" ? "Sign in as Admin" : "Sign in as Student";
+      state.signupMode = false;
+      updateLoginMode();
     }));
+    function updateLoginMode() {
+      const isAdmin = state.loginRole === "admin";
+      const signup = !isAdmin && state.signupMode;
+      document.getElementById("loginSubmitBtn").textContent = isAdmin ? "Sign in as Admin" : (signup ? "Create Student Account" : "Sign in as Student");
+      document.getElementById("signupToggleRow").classList.toggle("hidden", isAdmin);
+      document.getElementById("signupPrompt").textContent = signup ? "Already registered?" : "New student?";
+      document.getElementById("signupToggle").textContent = signup ? "Sign in" : "Sign up";
+    }
+    document.getElementById("signupToggle").addEventListener("click", (e) => {
+      e.preventDefault();
+      state.signupMode = !state.signupMode;
+      updateLoginMode();
+    });
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       try {
+        const studentFn = state.signupMode ? LibraryAPI.signupStudent : LibraryAPI.loginStudent;
         const result = state.loginRole === "student"
-          ? await LibraryAPI.loginStudent(document.getElementById("loginStudentId").value.trim(), document.getElementById("loginStudentName").value.trim())
+          ? await studentFn(document.getElementById("loginStudentId").value.trim(), document.getElementById("loginStudentName").value.trim())
           : await LibraryAPI.loginAdmin(document.getElementById("loginAdminPassword").value);
         await applySession(result);
       } catch (err) { showToast(err.message, "error"); }
