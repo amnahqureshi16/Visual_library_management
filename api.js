@@ -25,7 +25,8 @@ const LibraryAPI = (() => {
   return {
     health: () => request("/api/health"),
     me: () => request("/api/me"),
-    loginStudent: (studentID, name) => request("/api/login/student", { method: "POST", body: JSON.stringify({ studentID, name }) }),
+    signupStudent: (studentID, name) => request("/api/signup/student", { method: "POST", body: JSON.stringify({ studentID, name }) }),
+    loginStudent:(studentID, name) => request("/api/login/student", { method: "POST", body: JSON.stringify({ studentID, name }) }),
     loginAdmin: (password) => request("/api/login/admin", { method: "POST", body: JSON.stringify({ password }) }),
     logout: () => request("/api/logout", { method: "POST", body: "{}" }),
     getStudentDashboard: () => request("/api/student/dashboard"),
