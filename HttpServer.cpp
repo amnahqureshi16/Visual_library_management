@@ -216,6 +216,27 @@ std::string HttpServer::routeApi(const std::string& method,
                JsonHelper::quote(studentID) + ",\"studentName\":" + JsonHelper::quote(resolvedName) + "}";
     }
 
+    if (method == "POST" && path == "/api/signup/student") {
+        auto obj = JsonHelper::parseObject(body);
+        std::string studentID = JsonHelper::toStr(obj, "studentID");
+        std::string name = JsonHelper::toStr(obj, "name");
+        std::string error;
+        if (!manager.registerStudent(studentID, name, error)) {
+            statusCode = 400;
+            return "{\"error\":" + JsonHelper::quote(error) + "}";
+        }
+        std::string resolvedName;
+        if (!manager.loginStudent(studentID, name, resolvedName)) {
+            statusCode = 500;
+            return "{\"error\":\"Account created but sign-in failed. Please sign in manually.\"}";
+        }
+        std::string token = generateSessionToken();
+        sessions[token] = {"student", studentID, resolvedName};
+        pendingSetCookie = "smart_library_session=" + token + "; Path=/; HttpOnly; SameSite=Lax";
+        return "{\"authenticated\":true,\"role\":\"student\",\"studentID\":" +
+               JsonHelper::quote(studentID) + ",\"studentName\":" + JsonHelper::quote(resolvedName) + "}";
+    }
+
     if (method == "POST" && path == "/api/login/admin") {
         auto obj = JsonHelper::parseObject(body);
         std::string password = JsonHelper::toStr(obj, "password");
