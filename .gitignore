@@ -1,0 +1,29 @@
+# Compiled binaries and build artefacts
+library_server
+library_server.exe
+*.obj
+*.o
+*.exe
+
+# Local runtime state (created or updated while the server runs)
+data/library_books.db
+data/loan_history.db
+data/issue_requests.db
+data/demo_data_seeded.flag
+data/custom_racks.db
+
+# Curated seed data is required for a working clone.
+!data/sample_books.db
+!data/sample_requests.db
+!data/students.db
+
+# Local settings and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.log
+
+# Vercel CLI link folder
+.vercel

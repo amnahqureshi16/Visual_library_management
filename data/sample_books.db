@@ -1,0 +1,140 @@
+# bookID|title|author|subject|shelfNumber|isAvailable|issuedTo|issueDate|spineColor
+101|Calculus|James Stewart|Mathematics & Applied Sciences|Shelf 01|1|||#1E3A5F
+102|Linear Algebra|Gilbert Strang|Mathematics & Applied Sciences|Shelf 01|1|||#7C2D36
+103|Discrete Mathematics|Kenneth H. Rosen|Mathematics & Applied Sciences|Shelf 01|0|Ayesha Khan (2401005)|2026-12-01 09:30:00|#2F5D50
+104|Probability and Statistics|Sheldon M. Ross|Mathematics & Applied Sciences|Shelf 01|1|||#8B5A2B
+105|Differential Equations|Dennis G. Zill|Mathematics & Applied Sciences|Shelf 02|1|||#4A3F6B
+106|Engineering Mathematics|Erwin Kreyszig|Mathematics & Applied Sciences|Shelf 02|1|||#2A6270
+107|Numerical Analysis|Richard L. Burden|Mathematics & Applied Sciences|Shelf 02|1|||#9A6B2F
+108|Abstract Algebra|David S. Dummit|Mathematics & Applied Sciences|Shelf 03|1|||#5D3A3A
+109|Real Analysis|Walter Rudin|Mathematics & Applied Sciences|Shelf 03|0|Hamza Tariq (2401004)|2026-12-02 11:15:00|#365314
+110|Applied Mathematics|J. David Logan|Mathematics & Applied Sciences|Shelf 04|1|||#3B4D6B
+111|Complex Analysis|Elias M. Stein|Mathematics & Applied Sciences|Shelf 04|1|||#6B3A5C
+112|Topology & Metric Spaces|James R. Munkres|Mathematics & Applied Sciences|Shelf 05|1|||#2B5B6C
+1301|Numerical Linear Algebra|Lloyd N. Trefethen|Mathematics & Applied Sciences|Shelf 01|0|Amina Rahman (2401001)|2026-12-05 09:28:44|#2B5B6C
+201|Literary Theory & Criticism|Terry Eagleton|English Language & Literature|Shelf 01|1|||#7C2D36
+202|Shakespearean Tragedies|A. C. Bradley|English Language & Literature|Shelf 01|1|||#1E3A5F
+203|Romantic Poetry Anthology|M. H. Abrams|English Language & Literature|Shelf 01|1|||#8B5A2B
+204|Modernist Fiction|Peter Childs|English Language & Literature|Shelf 02|0|Sana Malik (2401014)|2026-11-30 14:20:00|#4A3F6B
+205|Academic Writing & Rhetoric|Gerald Graff|English Language & Literature|Shelf 02|1|||#2F5D50
+206|History of English Language|Albert C. Baugh|English Language & Literature|Shelf 03|1|||#5D3A3A
+207|Victorian Novel Studies|Philip Davis|English Language & Literature|Shelf 03|1|||#9A6B2F
+208|World Epics and Mythology|Edith Hamilton|English Language & Literature|Shelf 04|1|||#2A6270
+209|Postcolonial Literature|Bill Ashcroft|English Language & Literature|Shelf 04|1|||#365314
+210|Contemporary Literary Analysis|Lois Tyson|English Language & Literature|Shelf 05|1|||#3B4D6B
+1302|The Cambridge Companion to Modernism|Michael Levenson|English Language & Literature|Shelf 01|1|||#365314
+301|Classical Mechanics|Herbert Goldstein|Physics & Astronomy|Shelf 01|1|||#1E3A5F
+302|Introduction to Electrodynamics|David J. Griffiths|Physics & Astronomy|Shelf 01|0|Usman Ali (2401006)|2026-12-01 16:40:00|#2A6270
+303|Quantum Mechanics|J. J. Sakurai|Physics & Astronomy|Shelf 01|1|||#4A3F6B
+304|Thermodynamics & Statistical Physics|R. K. Pathria|Physics & Astronomy|Shelf 02|1|||#7C2D36
+305|Optics and Photonics|Eugene Hecht|Physics & Astronomy|Shelf 02|1|||#2F5D50
+306|Solid State Physics|Charles Kittel|Physics & Astronomy|Shelf 03|1|||#8B5A2B
+307|Nuclear & Particle Physics|B. R. Martin|Physics & Astronomy|Shelf 03|1|||#5D3A3A
+308|General Relativity|Sean M. Carroll|Physics & Astronomy|Shelf 04|1|||#3B4D6B
+309|Mathematical Physics|George B. Arfken|Physics & Astronomy|Shelf 04|1|||#9A6B2F
+310|Computational Physics|Mark Newman|Physics & Astronomy|Shelf 05|1|||#365314
+311|Astrophysics Fundamentals|Bradley W. Carroll|Physics & Astronomy|Shelf 05|1|||#6B3A5C
+1303|Introduction to Quantum Optics|Peter L. Knight|Physics & Astronomy|Shelf 01|0|Bilal Ahmed (2401002)|2026-12-05 09:28:44|#6B3A5C
+401|Organic Chemistry|Paula Bruice|Chemistry & Chemical Sciences|Shelf 01|1|||#2F5D50
+402|Inorganic Chemistry|Gary L. Miessler|Chemistry & Chemical Sciences|Shelf 01|1|||#1E3A5F
+403|Physical Chemistry|Peter Atkins|Chemistry & Chemical Sciences|Shelf 01|0|Zainab Raza (2401007)|2026-12-02 10:05:00|#7C2D36
+404|Analytical Chemistry|Douglas A. Skoog|Chemistry & Chemical Sciences|Shelf 02|1|||#2A6270
+405|Principles of Biochemistry|Albert L. Lehninger|Chemistry & Chemical Sciences|Shelf 02|1|||#8B5A2B
+406|Quantum Chemistry|Ira N. Levine|Chemistry & Chemical Sciences|Shelf 03|1|||#4A3F6B
+407|Polymer Chemistry|Malcolm P. Stevens|Chemistry & Chemical Sciences|Shelf 03|1|||#9A6B2F
+408|Environmental Chemistry|Stanley E. Manahan|Chemistry & Chemical Sciences|Shelf 04|1|||#365314
+409|Molecular Spectroscopy|Colin N. Banwell|Chemistry & Chemical Sciences|Shelf 04|1|||#5D3A3A
+410|Chemical Kinetics|Keith J. Laidler|Chemistry & Chemical Sciences|Shelf 05|1|||#3B4D6B
+1304|Medicinal Chemistry|Graham L. Patrick|Chemistry & Chemical Sciences|Shelf 01|1|||#2B5B6C
+501|Data Structures and Algorithms|Thomas H. Cormen|Computer Science & Information Technology|Shelf 01|1|||#1E3A5F
+502|Object Oriented Programming|Robert Lafore|Computer Science & Information Technology|Shelf 01|1|||#7C2D36
+503|Database Systems|Abraham Silberschatz|Computer Science & Information Technology|Shelf 01|0|Bilal Ahmed (2401002)|2026-12-01 13:10:00|#2F5D50
+504|Operating Systems|Andrew S. Tanenbaum|Computer Science & Information Technology|Shelf 01|1|||#8B5A2B
+505|Computer Networks|James F. Kurose|Computer Science & Information Technology|Shelf 02|1|||#4A3F6B
+506|Artificial Intelligence|Stuart Russell|Computer Science & Information Technology|Shelf 02|0|Hira Noor (2401008)|2026-12-03 09:00:00|#2A6270
+507|Software Engineering|Ian Sommerville|Computer Science & Information Technology|Shelf 02|1|||#9A6B2F
+508|Web Development|Jon Duckett|Computer Science & Information Technology|Shelf 03|1|||#5D3A3A
+509|Machine Learning|Tom M. Mitchell|Computer Science & Information Technology|Shelf 03|1|||#365314
+510|Computer Architecture|David A. Patterson|Computer Science & Information Technology|Shelf 04|1|||#3B4D6B
+511|Compiler Design|Alfred V. Aho|Computer Science & Information Technology|Shelf 04|1|||#6B3A5C
+512|Cybersecurity Principles|William Stallings|Computer Science & Information Technology|Shelf 05|1|||#2B5B6C
+513|Distributed Systems|Martin Kleppmann|Computer Science & Information Technology|Shelf 05|1|||#1E3A5F
+1305|Programming Language Pragmatics|Michael L. Scott|Computer Science & Information Technology|Shelf 01|0|Sara Khalid (2401003)|2026-12-05 09:28:44|#6B3A5C
+601|Principles of Management|Stephen P. Robbins|Business Administration & Management|Shelf 01|1|||#8B5A2B
+602|Business Communication|Courtland L. Bovee|Business Administration & Management|Shelf 01|1|||#1E3A5F
+603|Marketing Management|Philip Kotler|Business Administration & Management|Shelf 01|0|Saad Mahmood (2401009)|2026-12-02 15:45:00|#7C2D36
+604|Human Resource Management|Gary Dessler|Business Administration & Management|Shelf 02|1|||#2F5D50
+605|Organizational Behavior|Fred Luthans|Business Administration & Management|Shelf 02|1|||#4A3F6B
+606|Strategic Management|Fred R. David|Business Administration & Management|Shelf 03|1|||#2A6270
+607|Entrepreneurship|Bruce R. Barringer|Business Administration & Management|Shelf 03|1|||#9A6B2F
+608|Business Economics|N. Gregory Mankiw|Business Administration & Management|Shelf 04|1|||#5D3A3A
+609|Operations Management|Jay Heizer|Business Administration & Management|Shelf 04|1|||#365314
+610|Supply Chain Strategy|Sunil Chopra|Business Administration & Management|Shelf 05|1|||#3B4D6B
+1306|Project Management|Harold Kerzner|Business Administration & Management|Shelf 01|1|||#1E3A5F
+701|Financial Accounting|Jerry J. Weygandt|Accounting, Finance & Auditing|Shelf 01|1|||#1E3A5F
+702|Managerial Accounting|Ray H. Garrison|Accounting, Finance & Auditing|Shelf 01|1|||#2F5D50
+703|Corporate Finance|Richard A. Brealey|Accounting, Finance & Auditing|Shelf 02|0|Fatima Zahra (2401010)|2026-12-01 11:25:00|#7C2D36
+704|Auditing and Assurance|Alvin A. Arens|Accounting, Finance & Auditing|Shelf 02|1|||#8B5A2B
+705|Investment Analysis|Zvi Bodie|Accounting, Finance & Auditing|Shelf 03|1|||#4A3F6B
+706|Cost Accounting|Charles T. Horngren|Accounting, Finance & Auditing|Shelf 03|1|||#2A6270
+707|Principles of Taxation|Sally M. Jones|Accounting, Finance & Auditing|Shelf 04|1|||#9A6B2F
+708|Financial Markets & Institutions|Frederic S. Mishkin|Accounting, Finance & Auditing|Shelf 04|1|||#5D3A3A
+709|International Finance|Cheol S. Eun|Accounting, Finance & Auditing|Shelf 05|1|||#365314
+710|Forensic Accounting|George A. Manning|Accounting, Finance & Auditing|Shelf 05|1|||#3B4D6B
+1307|Principles of Corporate Finance|Richard A. Brealey|Accounting, Finance & Auditing|Shelf 01|1|||#6B3A5C
+801|Principles of Microeconomics|Robert S. Pindyck|Economics & Public Policy|Shelf 01|1|||#2A6270
+802|Principles of Macroeconomics|Olivier Blanchard|Economics & Public Policy|Shelf 01|1|||#1E3A5F
+803|Introductory Econometrics|Jeffrey M. Wooldridge|Economics & Public Policy|Shelf 02|1|||#7C2D36
+804|International Economics|Paul R. Krugman|Economics & Public Policy|Shelf 02|0|Omar Farooq (2401011)|2026-12-02 12:00:00|#2F5D50
+805|Development Economics|Michael P. Todaro|Economics & Public Policy|Shelf 03|1|||#8B5A2B
+806|Monetary Policy & Banking|Carl E. Walsh|Economics & Public Policy|Shelf 03|1|||#4A3F6B
+807|Public Finance|Harvey S. Rosen|Economics & Public Policy|Shelf 04|1|||#9A6B2F
+808|Game Theory for Economists|Martin J. Osborne|Economics & Public Policy|Shelf 04|1|||#5D3A3A
+809|Behavioral Economics|Richard H. Thaler|Economics & Public Policy|Shelf 05|1|||#365314
+810|Labor Economics|George J. Borjas|Economics & Public Policy|Shelf 05|1|||#3B4D6B
+1308|Public Economics|Jean Hindriks|Economics & Public Policy|Shelf 01|1|||#2B5B6C
+901|Introduction to Psychology|David G. Myers|Psychology & Behavioral Sciences|Shelf 01|1|||#4A3F6B
+902|Cognitive Psychology|E. Bruce Goldstein|Psychology & Behavioral Sciences|Shelf 01|1|||#1E3A5F
+903|Developmental Psychology|Laura E. Berk|Psychology & Behavioral Sciences|Shelf 01|1|||#2F5D50
+904|Abnormal Psychology|Ronald J. Comer|Psychology & Behavioral Sciences|Shelf 02|0|Maham Siddiqui (2401012)|2026-12-01 14:50:00|#7C2D36
+905|Social Psychology|Elliot Aronson|Psychology & Behavioral Sciences|Shelf 02|1|||#8B5A2B
+906|Biopsychology & Neuroscience|John P. J. Pinel|Psychology & Behavioral Sciences|Shelf 03|1|||#2A6270
+907|Research Methods in Psychology|Beth Morling|Psychology & Behavioral Sciences|Shelf 03|1|||#9A6B2F
+908|Personality Theories|Duane P. Schultz|Psychology & Behavioral Sciences|Shelf 04|1|||#5D3A3A
+909|Industrial Psychology|Paul E. Spector|Psychology & Behavioral Sciences|Shelf 04|1|||#365314
+910|Clinical Assessment|Gary Groth-Marnat|Psychology & Behavioral Sciences|Shelf 05|1|||#3B4D6B
+1309|The Psychology of Learning and Motivation|Brian H. Ross|Psychology & Behavioral Sciences|Shelf 01|1|||#1E3A5F
+1001|Principles of Sociology|Anthony Giddens|Sociology & Social Research|Shelf 01|1|||#5D3A3A
+1002|Sociological Theory|George Ritzer|Sociology & Social Research|Shelf 01|1|||#1E3A5F
+1003|Social Research Methods|Alan Bryman|Sociology & Social Research|Shelf 02|1|||#2F5D50
+1004|Urban Sociology|Mark Gottdiener|Sociology & Social Research|Shelf 02|1|||#7C2D36
+1005|Sociology of Education|Jeanne H. Ballantine|Sociology & Social Research|Shelf 03|1|||#8B5A2B
+1006|Cultural Anthropology|Conrad P. Kottak|Sociology & Social Research|Shelf 03|1|||#4A3F6B
+1007|Social Stratification|David B. Grusky|Sociology & Social Research|Shelf 04|0|Daniyal Raza (2401013)|2026-12-03 10:15:00|#2A6270
+1008|Criminology and Deviance|Larry J. Siegel|Sociology & Social Research|Shelf 04|1|||#9A6B2F
+1009|Environmental Sociology|Michael M. Bell|Sociology & Social Research|Shelf 05|1|||#365314
+1010|Globalization and Society|Manfred B. Steger|Sociology & Social Research|Shelf 05|1|||#3B4D6B
+1310|Sociology of Health and Illness|Sarah Nettleton|Sociology & Social Research|Shelf 01|1|||#2B5B6C
+1101|Aag Ka Darya|Qurratulain Hyder|Urdu Fiction|Shelf 01|1|||#1E3A5F
+1102|Raja Gidh|Bano Qudsia|Urdu Fiction|Shelf 01|1|||#7C2D36
+1103|Udaas Naslain|Abdullah Hussain|Urdu Fiction|Shelf 02|1|||#2F5D50
+1104|Basti|Intizar Hussain|Urdu Fiction|Shelf 02|1|||#8B5A2B
+1105|Khuda Ki Basti|Shaukat Siddiqui|Urdu Fiction|Shelf 03|1|||#4A3F6B
+1106|Aangan|Khadija Mastoor|Urdu Fiction|Shelf 03|1|||#2A6270
+1107|Alipur Ka Aili|Mumtaz Mufti|Urdu Fiction|Shelf 04|1|||#9A6B2F
+1108|Peer-e-Kamil|Umera Ahmed|Urdu Fiction|Shelf 04|1|||#5D3A3A
+1109|Zindagi Gulzar Hai|Umera Ahmed|Urdu Fiction|Shelf 05|1|||#365314
+1110|Humsafar|Farhat Ishtiaq|Urdu Fiction|Shelf 05|1|||#3B4D6B
+1311|Dastak Na Do|Altaf Fatima|Urdu Fiction|Shelf 01|0|Hamza Tariq (2401004)|2026-12-05 09:28:44|#6B3A5C
+1201|Pride and Prejudice|Jane Austen|English Fiction|Shelf 01|1|||#1E3A5F
+1202|Jane Eyre|Charlotte Bronte|English Fiction|Shelf 01|1|||#7C2D36
+1203|Great Expectations|Charles Dickens|English Fiction|Shelf 02|1|||#2F5D50
+1204|Frankenstein|Mary Shelley|English Fiction|Shelf 02|1|||#8B5A2B
+1205|To Kill a Mockingbird|Harper Lee|English Fiction|Shelf 03|1|||#4A3F6B
+1206|The Great Gatsby|F. Scott Fitzgerald|English Fiction|Shelf 03|1|||#2A6270
+1207|Nineteen Eighty-Four|George Orwell|English Fiction|Shelf 04|1|||#9A6B2F
+1208|The Old Man and the Sea|Ernest Hemingway|English Fiction|Shelf 04|1|||#5D3A3A
+1209|Wuthering Heights|Emily Bronte|English Fiction|Shelf 05|1|||#365314
+1210|The Hobbit|J. R. R. Tolkien|English Fiction|Shelf 05|1|||#3B4D6B
+1312|Middlemarch|George Eliot|English Fiction|Shelf 01|1|||#365314
+1313|Hamlet|William Shakespeare|English Fiction|Shelf 01|1|||#5D3A3A

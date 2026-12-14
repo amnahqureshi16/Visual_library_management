@@ -1,0 +1,9 @@
+# requestID|bookID|title|subject|studentName|studentID|requestedAt|status|resolvedAt
+1|501|Data Structures and Algorithms|Computer Science & Information Technology|Amina Rahman|2401001|2026-12-12 09:10:00|Pending|
+2|509|Machine Learning|Computer Science & Information Technology|Bilal Ahmed|2401002|2026-12-12 10:25:00|Pending|
+3|1102|Raja Gidh|Urdu Fiction|Sara Khalid|2401003|2026-12-12 11:40:00|Pending|
+4|202|Shakespearean Tragedies|English Language & Literature|Sana Malik|2401014|2026-12-12 14:05:00|Pending|
+5|1311|Dastak Na Do|Urdu Fiction|Hamza Tariq|2401004|2026-12-08 09:00:00|Accepted|2026-12-08 10:30:00
+6|1301|Numerical Linear Algebra|Mathematics & Applied Sciences|Amina Rahman|2401001|2026-12-08 12:15:00|Accepted|2026-12-08 13:00:00
+7|107|Numerical Analysis|Mathematics & Applied Sciences|Usman Ali|2401006|2026-12-09 15:20:00|Rejected|2026-12-09 16:45:00
+8|1207|Nineteen Eighty-Four|English Fiction|Ayesha Khan|2401005|2026-12-10 08:50:00|Rejected|2026-12-10 09:30:00
