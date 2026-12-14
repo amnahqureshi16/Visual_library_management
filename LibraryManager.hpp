@@ -154,6 +154,10 @@ public:
     bool loginStudent(const std::string& studentID,
                       const std::string& name,
                       std::string& resolvedName);
+    // Registers a new student. Returns false and sets error if the ID is taken/invalid or saving fails.
+    bool registerStudent(const std::string& studentID,
+                         const std::string& name,
+                         std::string& error);
     std::string getStudentsJson() const;
     std::string getStudentDashboardJson(const std::string& studentID) const;
     std::string getStudentLoansJson(const std::string& studentID) const;
