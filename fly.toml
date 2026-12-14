@@ -1,28 +1,29 @@
-# Fly.io configuration for the Smart Library server.
-# The app name is set by `fly launch --name <your-unique-name>`.
-app = "visual-library-management"
-primary_region = "iad"
+# fly.toml app configuration file generated for visual-library-xmzmeq on 2026-12-14T16:22:08Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'visual-library-xmzmeq'
+primary_region = 'sin'
 
 [build]
-  dockerfile = "Dockerfile"
-
-# Persistent volume so students, requests and issued books survive restarts.
-[mounts]
-  source = "library_data"
-  destination = "/data"
+  dockerfile = 'Dockerfile'
 
 [processes]
-  # On first start the seed files are copied into the (empty) volume; existing files are never overwritten.
   app = "sh -c 'cd /app && cp -n data/sample_books.db data/sample_requests.db data/students.db data/library_config.cfg /data/ ; exec ./library_server 8080 /data frontend'"
+
+[[mounts]]
+  source = 'library_data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
-  processes = ["app"]
+  processes = ['app']
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "256mb"
+  size = 'shared-cpu-1x'
+  memory = '256mb'
